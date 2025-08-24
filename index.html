@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exclusive Reward - Sign Up Now</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f0f4f8; text-align:center; padding:50px 20px; margin:0; }
+    .container { max-width: 800px; margin:auto; background:#fff; padding:30px 20px; border-radius:16px; box-shadow:0 6px 20px rgba(0,0,0,0.1); }
+    h1 { color:#2b6cb0; font-size:36px; margin-bottom:10px; }
+    p { font-size:18px; margin:15px 0 25px; }
+    .cta-btn { display:inline-block; background:#ff6600; color:#fff; font-weight:bold; padding:18px 40px; font-size:20px; border-radius:10px; text-decoration:none; margin:20px 0; transition:background 0.3s; }
+    .cta-btn:hover { background:#e65c00; }
+    .countdown { font-size:22px; font-weight:bold; color:#e63946; margin:20px 0; }
+    .testimonial { background:#f1faff; border-left:5px solid #2b6cb0; padding:15px; margin:15px 0; border-radius:8px; font-size:16px; text-align:left; }
+    @media(max-width:600px){ h1{font-size:28px;} .cta-btn{font-size:18px;padding:14px 30px;} }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎉 Claim Your Exclusive Reward!</h1>
+    <p>Sign up now and get instant access. Hurry, limited spots available!</p>
+
+    <div class="countdown" id="timer">Offer ends in: 03h : 00m : 00s</div>
+
+    <a href="https://singingfiles.com/show.php?l=0&u=2439513&id=71676" target="_blank" class="cta-btn">👉 Sign Up Now</a>
+
+    <div class="testimonial">“Super easy signup! Got my bonus instantly. Highly recommend.” — ⭐⭐⭐⭐⭐</div>
+    <div class="testimonial">“Best offer I’ve tried. Secure and quick.” — ⭐⭐⭐⭐☆</div>
+  </div>
+
+  <script>
+    function startTimer(duration, display) {
+      let timer = duration, hours, minutes, seconds;
+      setInterval(function(){
+        hours = parseInt(timer / 3600,10);
+        minutes = parseInt((timer % 3600)/60,10);
+        seconds = parseInt(timer % 60,10);
+        hours = hours<10?"0"+hours:hours;
+        minutes = minutes<10?"0"+minutes:minutes;
+        seconds = seconds<10?"0"+seconds:seconds;
+        display.textContent = "Offer ends in: "+hours+"h : "+minutes+"m : "+seconds+"s";
+        if(--timer<0){timer=duration;}
+      },1000);
+    }
+    window.onload = function(){
+      let threeHours = 60*60*3,
+          display = document.getElementById('timer');
+      startTimer(threeHours, display);
+    };
+  </script>
+</body>
+</html>
